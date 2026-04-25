@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderly · Travel Planner & Itinerary Organizer</title>
+  <meta name="description" content="Plan trips, add destinations, accommodations, and activities. Build your perfect itinerary with Wanderly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Wanderly home">
+        <span class="logo-mark">✈</span>
+        <span class="logo-text">Wanderly</span>
+      </a>
+      <nav class="navbar" aria-label="Main">
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#trips" class="nav-link nav-auth hidden" id="navTrips">My Trips</a>
+        <a href="#planner" class="nav-link nav-auth hidden" id="navPlanner">Planner</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <div id="authButtons" class="auth-btns">
+          <button class="btn btn-ghost" id="openLoginBtn">Sign In</button>
+          <button class="btn btn-primary" id="openSignupBtn">Sign Up</button>
+        </div>
+        <div id="userPill" class="user-pill hidden">
+          <span class="user-avatar" id="userAvatar">W</span>
+          <span id="userName">User</span>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+        </div>
+        <button id="newTripBtn" class="btn btn-primary hidden">+ New Trip</button>
+        <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- AUTH GATE -->
+    <section id="authGate" class="auth-gate">
+      <div class="container auth-gate-inner">
+        <div class="auth-hero">
+          <div class="auth-logo-big">
+            <span class="logo-mark" style="width:64px;height:64px;font-size:2rem;border-radius:20px;">✈</span>
+          </div>
+          <h2>Plan your next adventure</h2>
+          <p class="lead">Sign in or create an account to save trips, organize itineraries and track your journey.</p>
+          <div class="auth-perks">
+            
+            <span>📍 Multi-stop itineraries</span>
+            <span>🏨 Accommodation tracker</span>
+            <span>💸 Budget calculator</span>
+          </div>
+        </div>
+        <div class="auth-card glass" id="authCardWrap">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+            <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+          </div>
+          <!-- Login -->
+          <div id="formLogin" class="auth-form">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <p class="auth-error hidden" id="loginError"></p>
+            <button class="btn btn-primary btn-full" id="loginSubmit">Sign In</button>
+            <p class="auth-switch">No account? <a href="#" id="toSignup">Sign up for free</a></p>
+          </div>
+          <!-- Signup -->
+          <div id="formSignup" class="auth-form hidden">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="signupName" placeholder="Alex Traveler" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label>Password <small>(min 6 chars)</small></label>
+              <input type="password" id="signupPassword" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <p class="auth-error hidden" id="signupError"></p>
+            <button class="btn btn-primary btn-full" id="signupSubmit">Create Account</button>
+            <p class="auth-switch">Already have an account? <a href="#" id="toLogin">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN APP (shown after login) -->
+    <div id="appContent" class="hidden">
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Plan · Organize · Explore</span>
+          <h1>Your next adventure, <span class="grad">perfectly planned.</span></h1>
+          <p class="lead">
+            Wanderly is a travel planner &amp; itinerary organizer that helps you collect
+            destinations, book accommodations, and schedule activities — all in one beautiful place.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-scroll="#planner">Start Planning</button>
+            <button class="btn btn-ghost btn-lg" data-scroll="#trips">View My Trips</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="statTrips">0</strong><span>Trips</span></div>
+            <div><strong id="statDest">0</strong><span>Destinations</span></div>
+            <div><strong id="statAct">0</strong><span>Activities</span></div>
+          </div>
+        </div>
+
+        <!-- NEW HERO ART: animated SVG world map -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="card-float card-1">🏝️ Bali · 5 days</div>
+          <div class="card-float card-2">🗼 Paris · 3 days</div>
+          <div class="card-float card-3">🏔️ Manali · 4 days</div>
+          <div class="map-visual">
+            <svg class="map-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="glow1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.8"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient>
+                <radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.8"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+                <radialGradient id="glow3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+                <filter id="softblur"><feGaussianBlur stdDeviation="2.5"/></filter>
+                <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient>
+                <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+                <linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+              </defs>
+              <!-- Dot grid continents -->
+              <g fill="#0ea5e9" opacity="0.3">
+                <circle cx="80" cy="80" r="2.2"/><circle cx="90" cy="75" r="2.2"/><circle cx="100" cy="72" r="2.2"/><circle cx="110" cy="70" r="2.2"/><circle cx="85" cy="90" r="2.2"/><circle cx="95" cy="88" r="2.2"/><circle cx="105" cy="85" r="2.2"/><circle cx="115" cy="82" r="2.2"/><circle cx="90" cy="100" r="2.2"/><circle cx="100" cy="98" r="2.2"/><circle cx="110" cy="96" r="2.2"/><circle cx="120" cy="94" r="2.2"/><circle cx="75" cy="110" r="2.2"/><circle cx="85" cy="108" r="2.2"/><circle cx="95" cy="106" r="2.2"/><circle cx="105" cy="115" r="2.2"/><circle cx="115" cy="112" r="2.2"/>
+              </g>
+              <g fill="#6366f1" opacity="0.3">
+                <circle cx="110" cy="140" r="2.2"/><circle cx="120" cy="138" r="2.2"/><circle cx="115" cy="150" r="2.2"/><circle cx="125" cy="148" r="2.2"/><circle cx="120" cy="160" r="2.2"/><circle cx="130" cy="158" r="2.2"/><circle cx="118" cy="170" r="2.2"/><circle cx="128" cy="168" r="2.2"/><circle cx="122" cy="180" r="2.2"/>
+              </g>
+              <g fill="#0ea5e9" opacity="0.3">
+                <circle cx="195" cy="68" r="2.2"/><circle cx="205" cy="65" r="2.2"/><circle cx="215" cy="63" r="2.2"/><circle cx="200" cy="78" r="2.2"/><circle cx="210" cy="75" r="2.2"/><circle cx="220" cy="73" r="2.2"/><circle cx="205" cy="88" r="2.2"/><circle cx="215" cy="85" r="2.2"/><circle cx="225" cy="83" r="2.2"/>
+              </g>
+              <g fill="#22d3ee" opacity="0.25">
+                <circle cx="205" cy="108" r="2.2"/><circle cx="215" cy="105" r="2.2"/><circle cx="225" cy="103" r="2.2"/><circle cx="210" cy="118" r="2.2"/><circle cx="220" cy="116" r="2.2"/><circle cx="215" cy="128" r="2.2"/><circle cx="225" cy="126" r="2.2"/><circle cx="220" cy="138" r="2.2"/><circle cx="215" cy="148" r="2.2"/><circle cx="225" cy="155" r="2.2"/>
+              </g>
+              <g fill="#6366f1" opacity="0.3">
+                <circle cx="280" cy="70" r="2.2"/><circle cx="295" cy="68" r="2.2"/><circle cx="310" cy="66" r="2.2"/><circle cx="325" cy="65" r="2.2"/><circle cx="285" cy="80" r="2.2"/><circle cx="300" cy="78" r="2.2"/><circle cx="315" cy="76" r="2.2"/><circle cx="330" cy="75" r="2.2"/><circle cx="290" cy="90" r="2.2"/><circle cx="305" cy="88" r="2.2"/><circle cx="320" cy="86" r="2.2"/><circle cx="335" cy="84" r="2.2"/><circle cx="295" cy="100" r="2.2"/><circle cx="310" cy="98" r="2.2"/><circle cx="325" cy="96" r="2.2"/><circle cx="300" cy="110" r="2.2"/><circle cx="315" cy="108" r="2.2"/>
+              </g>
+              <g fill="#22d3ee" opacity="0.25">
+                <circle cx="320" cy="160" r="2.2"/><circle cx="335" cy="158" r="2.2"/><circle cx="350" cy="160" r="2.2"/><circle cx="325" cy="170" r="2.2"/><circle cx="340" cy="170" r="2.2"/><circle cx="330" cy="180" r="2.2"/><circle cx="345" cy="178" r="2.2"/>
+              </g>
+              <!-- Animated flight paths -->
+              <path d="M210,76 Q270,35 330,95" stroke="url(#lg1)" stroke-width="1.5" fill="none" stroke-dasharray="7 4" opacity="0.7">
+                <animate attributeName="stroke-dashoffset" from="0" to="-220" dur="3s" repeatCount="indefinite"/>
+              </path>
+              <path d="M100,90 Q155,45 210,76" stroke="url(#lg2)" stroke-width="1.5" fill="none" stroke-dasharray="7 4" opacity="0.7">
+                <animate attributeName="stroke-dashoffset" from="0" to="-220" dur="4s" repeatCount="indefinite"/>
+              </path>
+              <path d="M290,95 Q308,80 330,95" stroke="url(#lg3)" stroke-width="1.5" fill="none" stroke-dasharray="5 4" opacity="0.7">
+                <animate attributeName="stroke-dashoffset" from="0" to="-150" dur="2.5s" repeatCount="indefinite"/>
+              </path>
+              <!-- Destination pins with pulse -->
+              <!-- Paris -->
+              <circle cx="210" cy="76" r="12" fill="url(#glow1)" filter="url(#softblur)"/>
+              <circle cx="210" cy="76" r="5" fill="#0ea5e9"><animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="210" cy="76" r="2.5" fill="white"/>
+              <!-- Bali -->
+              <circle cx="330" cy="95" r="12" fill="url(#glow2)" filter="url(#softblur)"/>
+              <circle cx="330" cy="95" r="5" fill="#6366f1"><animate attributeName="r" values="5;7;5" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.6;1" dur="2.5s" repeatCount="indefinite"/></circle>
+              <circle cx="330" cy="95" r="2.5" fill="white"/>
+              <!-- NYC -->
+              <circle cx="100" cy="90" r="12" fill="url(#glow3)" filter="url(#softblur)"/>
+              <circle cx="100" cy="90" r="5" fill="#22d3ee"><animate attributeName="r" values="5;7;5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.6;1" dur="3s" repeatCount="indefinite"/></circle>
+              <circle cx="100" cy="90" r="2.5" fill="white"/>
+              <!-- India -->
+              <circle cx="290" cy="95" r="12" fill="url(#glow1)" filter="url(#softblur)"/>
+              <circle cx="290" cy="95" r="5" fill="#0ea5e9"><animate attributeName="r" values="5;7;5" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.6;1" dur="1.8s" repeatCount="indefinite"/></circle>
+              <circle cx="290" cy="95" r="2.5" fill="white"/>
+              <!-- Animated plane -->
+              <text font-size="16" opacity="0.9">
+                <animateMotion dur="7s" repeatCount="indefinite" path="M100,90 Q155,45 210,76 Q270,35 330,95"/>
+                ✈
+              </text>
+            </svg>
+            <div class="map-glow map-glow-1"></div>
+            <div class="map-glow map-glow-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIPS -->
+    <section id="trips" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>My Trips</h2>
+          <p>All your saved itineraries in one place.</p>
+        </div>
+        <div id="tripsGrid" class="trips-grid"></div>
+        <div id="tripsEmpty" class="empty-state hidden">
+          <div class="empty-emoji">🧳</div>
+          <h3>No trips yet</h3>
+          <p>Create your first trip and start dreaming.</p>
+          <button class="btn btn-primary" id="emptyNewTrip">+ New Trip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="planner" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Itinerary Planner</h2>
+          <p>Pick a trip above, then add destinations, stays and activities.</p>
+        </div>
+        <div id="plannerEmpty" class="empty-state">
+          <div class="empty-emoji">🗺️</div>
+          <h3>Select a trip to start planning</h3>
+          <p>Or create a new one from the header.</p>
+        </div>
+        <div id="plannerView" class="hidden">
+          <div class="trip-header glass">
+            <div>
+              <h3 id="plannerTitle">Trip Title</h3>
+              <p id="plannerDates" class="muted"></p>
+              <p id="plannerDesc"></p>
+            </div>
+            <div class="trip-header-actions">
+              <button class="btn btn-ghost" id="addDestBtn">+ Destination</button>
+              <button class="btn btn-danger-ghost" id="deleteTripBtn">Delete Trip</button>
+            </div>
+          </div>
+          <div id="destinationsList" class="dest-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Wanderly?</h2>
+          <p>Everything a traveler needs in one polished tool.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon">📍</div><h3>Multi-stop Trips</h3><p>Add as many destinations as you want and arrange them however you like.</p></div>
+          <div class="feature-card"><div class="feature-icon">🏨</div><h3>Stays &amp; Bookings</h3><p>Track hotels, hostels, and Airbnbs with check-in / check-out dates.</p></div>
+          <div class="feature-card"><div class="feature-icon">🎟️</div><h3>Activities</h3><p>Plan day-by-day activities with time, location, cost, and notes.</p></div>
+          <div class="feature-card"><div class="feature-icon">💸</div><h3>Auto Budget</h3><p>Wanderly totals your stays and activities to estimate your trip cost.</p></div>
+          <div class="feature-card"><div class="feature-icon">🌗</div><h3>Dark / Light</h3><p>Beautiful in both modes — your eyes will thank you on long flights.</p></div>
+          <div class="feature-card"><div class="feature-icon">🔐</div><h3>User Accounts</h3><p>Sign up and your trips are saved securely to your personal account.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div>
+          <h2>About Wanderly</h2>
+          <p>Wanderly was built with vanilla HTML, CSS and JavaScript on the frontend, and a Node.js + Express + MongoDB stack on the backend.</p>
+          <ul class="bullets">
+            <li>✅ Connects to MongoDB Compass out of the box</li>
+            <li>✅ Clean REST API for trips, destinations, stays &amp; activities</li>
+            <li>✅ User accounts saved to MongoDB with secure password hashing</li>
+            <li>✅ No build step — pure HTML/CSS/JS frontend</li>
+          </ul>
+        </div>
+        <div class="about-card glass">
+          <h3>Tech Stack</h3>
+          <div class="chips">
+            <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Mongoose</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /appContent -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark">✈</span><span class="logo-text">Wanderly</span></div>
+        <p class="muted">Plan, organize and live your next journey.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Product</h4><a href="#trips">My Trips</a><a href="#planner">Planner</a><a href="#features">Features</a></div>
+        <div><h4>Resources</h4><a href="#about">About</a><a href="/api/health" target="_blank">API Health</a><a href="#">Docs</a></div>
+        <div><h4>Connect</h4><a href="#">Twitter</a><a href="#">GitHub</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <div class="container copyright">© <span id="year"></span> Wanderly · Made with ♥ for travelers</div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+  <div class="modal hidden" id="tripModal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="tripModalTitle">New Trip</h3><button class="icon-btn" data-close>✕</button></div>
+    <form id="tripForm" class="modal-body">
+      <input type="hidden" name="id" />
+      <label>Trip title<input name="title" required placeholder="Summer in Italy" /></label>
+      <label>Description<textarea name="description" rows="2" placeholder="Two weeks chasing pasta and sunsets"></textarea></label>
+      <div class="row"><label>Start date<input name="startDate" type="date" /></label><label>End date<input name="endDate" type="date" /></label></div>
+      <label>Cover emoji<input name="coverEmoji" maxlength="4" placeholder="🌍" /></label>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Save Trip</button></div>
+    </form>
+  </div>
+  <div class="modal hidden" id="destModal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Destination</h3><button class="icon-btn" data-close>✕</button></div>
+    <form id="destForm" class="modal-body">
+      <label>City<input name="city" required placeholder="Rome" /></label>
+      <label>Country<input name="country" placeholder="Italy" /></label>
+      <div class="row"><label>Arrival<input name="arrival" type="date" /></label><label>Departure<input name="departure" type="date" /></label></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+    </form>
+  </div>
+  <div class="modal hidden" id="accModal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Accommodation</h3><button class="icon-btn" data-close>✕</button></div>
+    <form id="accForm" class="modal-body">
+      <input type="hidden" name="destId" />
+      <label>Name<input name="name" required placeholder="Hotel Roma" /></label>
+      <label>Address<input name="address" placeholder="Via del Corso 1" /></label>
+      <div class="row"><label>Check-in<input name="checkIn" type="date" /></label><label>Check-out<input name="checkOut" type="date" /></label></div>
+      <div class="row"><label>Cost (₹)<input name="cost" type="number" min="0" step="1" placeholder="0" /></label></div>
+      <label>Notes<textarea name="notes" rows="2"></textarea></label>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+    </form>
+  </div>
+  <div class="modal hidden" id="actModal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Activity</h3><button class="icon-btn" data-close>✕</button></div>
+    <form id="actForm" class="modal-body">
+      <input type="hidden" name="destId" />
+      <label>Title<input name="title" required placeholder="Colosseum tour" /></label>
+      <div class="row"><label>Date<input name="date" type="date" /></label><label>Time<input name="time" type="time" /></label></div>
+      <label>Location<input name="location" placeholder="Piazza del Colosseo" /></label>
+      <label>Cost (₹)<input name="cost" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>Notes<textarea name="notes" rows="2"></textarea></label>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+    </form>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
