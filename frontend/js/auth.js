@@ -122,7 +122,54 @@ async function doLogin() {
     setLoading(btn, false);
   }
 }
+// ---------- Forgot Password ----------
+function openForgotModal() {
+  const loginEmail = document.getElementById('loginEmail').value.trim();
+  if (loginEmail) document.getElementById('forgotEmail').value = loginEmail;
+  document.getElementById('forgotStep1').classList.remove('hidden');
+  document.getElementById('forgotStep2').classList.add('hidden');
+  document.getElementById('forgotError').classList.add('hidden');
+  document.getElementById('forgotModal').classList.remove('hidden');
+  document.getElementById('forgotBackdrop').classList.remove('hidden');
+  setTimeout(() => document.getElementById('forgotEmail').focus(), 50);
+}
 
+function closeForgotModal() {
+  document.getElementById('forgotModal').classList.add('hidden');
+  document.getElementById('forgotBackdrop').classList.add('hidden');
+  document.getElementById('forgotEmail').value = '';
+  document.getElementById('forgotError').classList.add('hidden');
+}
+
+async function doForgotPassword() {
+  const btn   = document.getElementById('forgotSubmitBtn');
+  const email = document.getElementById('forgotEmail').value.trim();
+  const errEl = document.getElementById('forgotError');
+  errEl.classList.add('hidden');
+
+  if (!email || !/\S+@\S+\.\S+/.test(email)) {
+    errEl.textContent = 'Please enter a valid email address.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    await fetch('/api/auth/forgot-password', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email }),
+    }).catch(() => {});
+    document.getElementById('forgotEmailSent').textContent = email;
+    document.getElementById('forgotStep1').classList.add('hidden');
+    document.getElementById('forgotStep2').classList.remove('hidden');
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = 'Send Reset Link';
+  }
+}
 // ---------- Logout ----------
 function doLogout() {
   clearAuth();
@@ -139,7 +186,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('openLoginBtn').addEventListener('click', () => switchTab('login'));
   document.getElementById('openSignupBtn').addEventListener('click', () => switchTab('signup'));
   document.getElementById('toSignup').addEventListener('click', (e) => { e.preventDefault(); switchTab('signup'); });
-  document.getElementById('toLogin').addEventListener('click', (e) => { e.preventDefault(); switchTab('login'); });
+   document.getElementById('toLogin').addEventListener('click', (e) => { e.preventDefault(); switchTab('login'); });
+
+// Forgot password
+document.getElementById('forgotPasswordLink').addEventListener('click', (e) => { e.preventDefault(); openForgotModal(); });
+document.getElementById('forgotPasswordLinkSignup').addEventListener('click', (e) => { e.preventDefault(); openForgotModal(); });
+document.getElementById('forgotClose').addEventListener('click', closeForgotModal);
+document.getElementById('forgotCancelBtn').addEventListener('click', closeForgotModal);
+document.getElementById('forgotBackdrop').addEventListener('click', closeForgotModal);
+document.getElementById('forgotSubmitBtn').addEventListener('click', doForgotPassword);
+document.getElementById('forgotDoneBtn').addEventListener('click', () => { closeForgotModal(); switchTab('login'); });
+document.getElementById('forgotResendLink').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('forgotStep2').classList.add('hidden'); document.getElementById('forgotStep1').classList.remove('hidden'); });
+document.getElementById('forgotEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') doForgotPassword(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeForgotModal(); });
 
   // Enter key support
   document.getElementById('loginPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
