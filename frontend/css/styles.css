@@ -528,6 +528,35 @@ img { max-width: 100%; display: block; }
 .auth-switch { text-align: center; color: var(--text-muted); font-size: .9rem; margin: 4px 0 0; }
 .auth-switch a { color: var(--primary); font-weight: 600; }
 
+.password-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.password-label-row label { margin-bottom: 0; }
+.forgot-link {
+  font-size: .82rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--surface-2, rgba(0,0,0,.06)); }
+.forgot-success-icon { font-size: 2.5rem; text-align: center; }
+.forgot-success-msg { text-align: center; font-size: .95rem; color: var(--text); margin: 0; line-height: 1.5; }
 /* User pill */
 .user-pill {
   display: flex;
