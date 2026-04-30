@@ -55,7 +55,48 @@ router.post('/login', wrap(async (req, res) => {
   const token = signToken(user._id.toString());
   res.json({ token, user: { id: user._id, name: user.name, email: user.email } });
 }));
+// ---------- Forgot Password ----------
+router.post('/forgot-password', wrap(async (req, res) => {
+  const { email } = req.body;
+  if (!email) return res.status(400).json({ error: 'email is required' });
 
+  const user = await User.findOne({ email });
+  if (!user) return res.json({ message: 'If that email exists, a reset link has been sent.' });
+
+  const resetToken   = crypto.randomBytes(32).toString('hex');
+  const resetExpires = Date.now() + 60 * 60 * 1000;
+
+  user.resetToken   = resetToken;
+  user.resetExpires = resetExpires;
+  await user.save();
+
+  // TODO: send email via nodemailer — for dev, token is logged to console
+  console.log(`[DEV] Password reset token for ${email}: ${resetToken}`);
+
+  res.json({ message: 'If that email exists, a reset link has been sent.' });
+}));
+
+// ---------- Reset Password ----------
+router.post('/reset-password', wrap(async (req, res) => {
+  const { token, password } = req.body;
+  if (!token || !password)
+    return res.status(400).json({ error: 'token and password are required' });
+  if (password.length < 6)
+    return res.status(400).json({ error: 'Password must be at least 6 characters' });
+
+  const user = await User.findOne({
+    resetToken:   token,
+    resetExpires: { $gt: Date.now() },
+  });
+  if (!user) return res.status(400).json({ error: 'Reset token is invalid or has expired.' });
+
+  user.setPassword(password);
+  user.resetToken   = undefined;
+  user.resetExpires = undefined;
+  await user.save();
+
+  res.json({ message: 'Password has been reset. You can now sign in.' });
+}));
 // ---------- Me (verify token) ----------
 router.get('/me', wrap(async (req, res) => {
   const auth  = req.headers.authorization || '';
